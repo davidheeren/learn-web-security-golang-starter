@@ -66,8 +66,10 @@ func contentSecurityPolicy(next http.Handler) http.Handler {
 				"frame-src 'self'; "+
 				"object-src 'none'; "+
 				"base-uri 'self'; "+
-				"form-action 'self'",
+				"form-action 'self'; "+
+				"frame-ancestors 'self'",
 		)
+		responseWriter.Header().Set("X-Frame-Options", "SAMEORIGIN")
 		next.ServeHTTP(responseWriter, request)
 	})
 }
